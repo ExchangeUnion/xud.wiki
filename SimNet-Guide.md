@@ -14,7 +14,7 @@ Once the setup of `xud-simnet` is completed, you will be able to query pending o
 
 - `BTCD` - full node, connected to the BTC chain
 - `LTCD` - full node, connected to the LTC chain
-- `GETH` - full node, connected to the ETH chain
+- `GETH` - full node (remote, hosted by us), connected to the ETH chain
 - `LND-BTC` - lightning network daemon for the BTC network
 - `LND-LTC` - lightning network daemon for the LTC network
 - `Raiden` - payment channel implementation for the ETH network
