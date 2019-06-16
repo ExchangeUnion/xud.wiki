@@ -1,5 +1,7 @@
 # SimNet Installation
 
+We recommend [xud-docker](https://github.com/ExchangeUnion/xud/wiki/Docker) to use `xud-simnet`. it doesn't require installation of any dependencies. For a native installation requiring various dependencies, follow the guide below.
+
 ## Goal
 
 This guide describes how to setup `xud` and connect to and trade on the XUD Simulation Network (`xud-simnet`). It should take about 30 minutes to complete all steps.
