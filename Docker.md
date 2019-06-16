@@ -1,49 +1,71 @@
-This page contains `xud` setup instructions for exchange admins and technical users utilizing Docker.
+This project comprises a 0-install, containerized [xud](https://github.com/ExchangeUnion/xud) environment for
+* development with **regtest** (producing blocks locally)
+Status: **in development**
+* playing on our **simnet** (private chains maintained by exchange union cloud instances, automatic channel management and allocation of coins, trading against bots)
+Status: **live**
+* real-world playing on **testnet**
+Status: **in development**
+* reckless trading on **mainnet**
+Status: **in development**
 
-We use `docker-compose` to package `xud`, `lnd`, `btcd`, `ltcd`, `raiden` & `geth` together to make deploying these services as easy as typing a few commands. All configuration between `xud` and other containers are handled automatically by their `docker-compose` config file.
 
-The goal of this is `docker-compose` being able to lauch `xud` along with its dependencies.
 
-## 1. Prerequisites
+### Requirements
 
-* docker
-* docker-compose
+1. Linux, macOS or [Windows with WSL 2](https://devblogs.microsoft.com/commandline/wsl-2-is-now-available-in-windows-insiders/).
 
-To install these on e.g. Ubuntu, check the [official docker install instructions](https://docs.docker.com/install/linux/docker-ce/ubuntu/).
+2. docker >= 18.09
+```
+$ docker --version
+Docker version 18.09.6, build 481bc77
+```
+3. docker-compose >= 1.24
+```
+$ docker-compose --version
+docker-compose version 1.24.0, build 0aa59064
+```
+4. current user can run docker without sudo
+```
+$ docker run hello-world
+```
+If this doesn't work, [check here](https://docs.docker.com/install/linux/linux-postinstall/). If you don't have docker installed yet, follow [the official install instructions.](https://docs.docker.com/install/)
 
-## 2. Install
 
+
+### How to run
+
+Start the environment with
 ```bash
-git clone https://github.com/ExchangeUnion/xud
+curl https://raw.githubusercontent.com/ExchangeUnion/xud-docker/master/xud.sh -o ~/xud.sh
+bash ~/xud.sh 
+```
+This guides you through a setup on first run, pulls necessary containers, syncs chains and gets you into `xud ctl` when all is up and ready. `xud ctl` takes [`xucli` commands](https://api.exchangeunion.com) and some more, like `status` to check on the underlying clients like `bitcoind`, `litecoind` or `geth`. Once the `xud` environment is setup and ready, `xud ctl` is 
+
+Permanently set xud alias to launch `xud ctl` from anywhere:
+```bash
+source ~/.bashrc
 ```
 
-## 3. Run
-
-Start Containers:
-
+To inspect logs
 ```bash
-cd ~/xud/docker
-docker-compose up -d
+#Simnet
+docker-compose logs -f btcd/ltcd/lndbtc/lndltc/xud
 ```
 
-The above command should create and launch both `xud` and other required containers as per `docker-compose.yml`. It will take a moment until everything is downloaded for the first time.
-
-Stop Containers:
-
-```bash
-docker-compose stop
-```
-
-Remove Containers:
-
+Shutdown th environment and remove containers
 ```bash
 docker-compose down
 ```
 
-Check `xud` | `mysql` logs:
+### References
+Simnet only:
+* [btcd config options](https://godoc.org/github.com/btcsuite/btcd)
+* [ltcd config options](https://godoc.org/github.com/ltcsuite/ltcd)
 
-```bash
-docker-compose logs <xud|db>
-```
-
-To change ports & hosts and for docker-specific questions, please refer to the official documentation in [Docker Container Networking](https://docs.docker.com/config/containers/container-networking/).
+All others:
+* [bitcoind config options](https://github.com/bitcoin/bitcoin/blob/master/share/examples/bitcoin.conf)
+* [litecoind config options](https://litecoin.info/index.php/Litecoin.conf#litecoin.conf_Configuration_File)
+* [geth config options](https://github.com/ethereum/go-ethereum/blob/master/README.md)
+* [lnd config options](https://github.com/lightningnetwork/lnd/blob/master/sample-lnd.conf)
+* [raiden config options](https://raiden-network.readthedocs.io/en/stable/config_file.html)
+* [xud config options](https://github.com/ExchangeUnion/xud/blob/master/sample-xud.conf)
