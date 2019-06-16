@@ -6,7 +6,7 @@ Status: **live**
 * real-world playing on **testnet**
 Status: **in development**
 * reckless trading on **mainnet**
-Status: **in development**
+Status: **in development**how to use
 
 
 
@@ -61,6 +61,7 @@ docker-compose down
 Simnet only:
 * [btcd config options](https://godoc.org/github.com/btcsuite/btcd)
 * [ltcd config options](https://godoc.org/github.com/ltcsuite/ltcd)
+
 All others:
 * [bitcoind config options](https://github.com/bitcoin/bitcoin/blob/master/share/examples/bitcoin.conf)
 * [litecoind config options](https://litecoin.info/index.php/Litecoin.conf#litecoin.conf_Configuration_File)
