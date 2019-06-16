@@ -1,4 +1,4 @@
-# SimNet Guide
+# SimNet Installation
 
 ## Goal
 
