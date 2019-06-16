@@ -1,4 +1,4 @@
-This project comprises a 0-install, containerized [xud](https://github.com/ExchangeUnion/xud) environment for
+This article describes [`xud-docker`](https://github.com/ExchangeUnion/xud-docker), a 0-install containerized [xud](https://github.com/ExchangeUnion/xud) environment for
 * development with **regtest** (producing blocks locally)
 Status: **in development**
 * playing on our **simnet** (private chains maintained by exchange union cloud instances, automatic channel management and allocation of coins, trading against bots)
@@ -61,7 +61,6 @@ docker-compose down
 Simnet only:
 * [btcd config options](https://godoc.org/github.com/btcsuite/btcd)
 * [ltcd config options](https://godoc.org/github.com/ltcsuite/ltcd)
-
 All others:
 * [bitcoind config options](https://github.com/bitcoin/bitcoin/blob/master/share/examples/bitcoin.conf)
 * [litecoind config options](https://litecoin.info/index.php/Litecoin.conf#litecoin.conf_Configuration_File)
@@ -69,3 +68,9 @@ All others:
 * [lnd config options](https://github.com/lightningnetwork/lnd/blob/master/sample-lnd.conf)
 * [raiden config options](https://raiden-network.readthedocs.io/en/stable/config_file.html)
 * [xud config options](https://github.com/ExchangeUnion/xud/blob/master/sample-xud.conf)
+
+### Help us to improve!
+
+`xud` is in alpha stage, as well as this wiki. Please help us to improve by opening issues (or even better PRs) for [xud](https://github.com/ExchangeUnion/xud/issues), the [simnet](https://github.com/ExchangeUnion/xud-simnet/issues) and this [wiki](https://github.com/ExchangeUnion/xud-wiki/issues).
+
+Feel like talking? Chat with us on [Discord](https://discord.gg/YgDhMSn)!
