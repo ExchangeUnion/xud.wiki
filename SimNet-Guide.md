@@ -4,9 +4,9 @@
 
 This guide describes how to setup `xud` and connect to and trade on the XUD Simulation Network (`xud-simnet`). It should take about 30 minutes to complete all steps.
 
-`xud` is in alpha stage and the `xud-simnet` aims to give interested individuals an early 'look & feel' of how things will work with a convenient, automated setup. The `xud-simnet` uses test coins at all times.
+`xud` is in alpha stage and the `xud-simnet` aims to give interested individuals an early 'look & feel' of how things will work lateron with a convenient, mostly automated setup. The `xud-simnet` uses magic simnet coins at all times.
 
-Once the setup of `xud-simnet` is completed, you will be able to query pending orders, place orders, and experiment with `xud`'s rich set of commands. When a match is found in the network, your orders will automatically be executed via cross-chain atomic swaps. `xud-simnet` currently supports atomic swaps between BTC, LTC & various ERC20 tokens. This guide will show how to install dependencies like Go and how to use `xud-simnet` to automatically setup bitcoin, litecoin & ethereum daemons, lightning daemons (LND) for bitcoin (BTC) and litecoin (LTC), raiden for ERC20 tokens, `xud` and finally connect to the `xud-simnet`. This guide is written for Linux & MacOS and suitable for everyone that knows how to use a command line.
+Once the setup of `xud-simnet` is completed, you will be able to query pending orders, place orders, and experiment with `xud`'s rich set of commands. When a match is found in the network, your orders will automatically be executed via cross-chain atomic swaps. `xud-simnet` currently supports atomic swaps between BTC, LTC & some ERC20 tokens. This guide will show how to install dependencies like `go` and how to use `xud-simnet` to automatically setup bitcoin, litecoin & ethereum daemons, lightning daemons (LND) for bitcoin (BTC) and litecoin (LTC), raiden for ERC20 tokens, `xud` and finally connect to `xud-simnet`. This guide is written for Linux & macOS and suitable for everyone that knows how to use a command line.
 
 ## Describing the Setup
 
@@ -15,8 +15,8 @@ Once the setup of `xud-simnet` is completed, you will be able to query pending o
 - `BTCD` - full node, connected to the BTC chain
 - `LTCD` - full node, connected to the LTC chain
 - `GETH` - full node (remote, hosted by us), connected to the ETH chain
-- `LND-BTC` - lightning network daemon for the BTC network
-- `LND-LTC` - lightning network daemon for the LTC network
+- `LND-BTC` - payment channel implementation for the BTC network
+- `LND-LTC` - payment channel implementation for the LTC network
 - `Raiden` - payment channel implementation for the ETH network
 - `XUD` - Exchange Union's decentralized exchange layer
 
@@ -27,7 +27,7 @@ Once the setup of `xud-simnet` is completed, you will be able to query pending o
 Make sure you have the below programs installed:
 - [git](https://gist.github.com/derhuerst/1b15ff4652a867391f03#file-linux-md)
 - [make](https://www.cyberciti.biz/faq/debian-linux-install-gnu-gcc-compiler/)
-- [node.js + npm](https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions) (v10 LTS)
+- [node.js + npm](https://github.com/nodesource/distributions/blob/master/README.md#debinstall) (v10.x)
 - python 3.7
 - go 1.12
 - killall (`sudo apt-get install psmisc`)
@@ -40,7 +40,7 @@ If Go is not yet installed on your system, use the following command to install 
 sudo apt-get install golang-1.12-go
 ```
 
-If go 1.12 is not included in your package manager, follow the official [install instructions](https://golang.org/doc/install) or add a repository which contains it, (e.g. this one for Ubuntu)[https://github.com/golang/go/wiki/Ubuntu]. Note, that `golang-1.12-go` puts binaries in `/usr/lib/go-1.10/bin`. If you want them on your PATH, you need to make that change yourself. Alternatively, you can create a softlink with
+If go 1.12 is not included in your package manager, follow the official [install instructions](https://golang.org/doc/install) or add a repository which contains it, e.g. [this one for Ubuntu](https://github.com/golang/go/wiki/Ubuntu). Note, that `golang-1.12-go` puts binaries in `/usr/lib/go-1.10/bin`. If you want them on your PATH, you need to make that change yourself. Alternatively, you can create a softlink with
 
 ```
 sudo ln -s /usr/lib/go-1.12/bin/go /usr/local/bin/go 
@@ -90,7 +90,7 @@ You can start all components with
 xud-simnet-start
 ```
 
-Since `btcd`, `ltcd` & `geth` need to sync the blocks of the XUD simnet when started for the first time, it could take some time until you see `Ready!`. As long as you see the process advancing in the terminal, be patient and keep the process running.
+Since `btcd`, `ltcd` & `geth` need to sync the blocks of the XUD simnet when started for the first time, it could take some minutes until you see `Ready!`. As long as you see the process advancing in the terminal, we'd ask you to be patient and keep the process running.
 
 ### Stopping
 
@@ -98,11 +98,11 @@ Gracefully stop the environment with `xud-simnet-stop`.
 
 ### Payment Channels
 
-Payment channels are used to instantly settle trades via cross chain atomic swaps with peers. The setup is automated and it can take 10 minutes or more for your payment channels to be ready. The `xud-simnet` features one minute block times and we could speed this up arbitrarily, but later on mainnet this will involve an even more significant waiting time.
+Payment channels are used to instantly settle trades via cross chain atomic swaps with peers. The setup is automated and it can take 10 minutes or more for your payment channels to be ready (the `xud-simnet` features one minute block times).
 
 ### Final check
 
-Once you see `Xud system is ready!`, run
+Once you see `Ready!`, run
 
 ```
 xucli getinfo
@@ -113,45 +113,66 @@ and you should see something similar to
 ```
 {
   "version": "1.0.0-alpha.11",
-  "nodePubKey": "0361b8cb3dc599564f68ac651df4b002280bd8fa790ccc0aacc9113880e8b5e8b8",
+  "nodePubKey": "02c8f6f1c2c761b6b61c7cdbf598793a3d0ba73c1ed702498eb51764667567d6c3",
   "urisList": [],
   "numPeers": 3,
-  "numPairs": 1,
+  "numPairs": 2,
   "orders": {
-    "peer": 1,
+    "peer": 12,
     "own": 0
   },
-  "lndbtc": {
-    "error": "",
-    "channels": {
-      "active": 1,
-      "inactive": 0,
-      "pending": 0
-    },
-    "chainsList": [
-      "bitcoin"
+  "lndMap": [
+    [
+      "BTC",
+      {
+        "error": "",
+        "channels": {
+          "active": 1,
+          "inactive": 0,
+          "pending": 0
+        },
+        "chainsList": [
+          {
+            "chain": "bitcoin",
+            "network": "simnet"
+          }
+        ],
+        "blockheight": 4916,
+        "urisList": [],
+        "version": "0.6.1-beta commit=v0.6.1-beta-dirty",
+        "alias": "BTC@K-Yoga"
+      }
     ],
-    "blockheight": 18797,
-    "urisList": [],
-    "version": "0.5.0-beta commit=v0.4.2-beta-1247-ge22ae9985b696924d5934004c269c930d3ccba43",
-    "alias": "BTC@exchange-install-test-machine"
-  },
-  "lndltc": {
+    [
+      "LTC",
+      {
+        "error": "",
+        "channels": {
+          "active": 1,
+          "inactive": 0,
+          "pending": 0
+        },
+        "chainsList": [
+          {
+            "chain": "litecoin",
+            "network": "simnet"
+          }
+        ],
+        "blockheight": 8931,
+        "urisList": [],
+        "version": "0.6.1-beta commit=v0.6.1-beta-dirty",
+        "alias": "LTC@K-Yoga"
+      }
+    ]
+  ],
+  "raiden": {
     "error": "",
-    "channels": {
-      "active": 1,
-      "inactive": 0,
-      "pending": 0
-    },
-    "chainsList": [
-      "litecoin"
-    ],
-    "blockheight": 22362,
-    "urisList": [],
-    "version": "0.5.0-beta commit=v0.4.2-beta-1247-ge22ae9985b696924d5934004c269c930d3ccba43",
-    "alias": "LTC@exchange-install-test-machine"
+    "address": "0x08D21Ca7E9E306b484A4015984C99eB50e4Cc247",
+    "channels": 1,
+    "version": ""
   }
 }
+
 ```
 
 with one active channel for `lndbtc`, `lndltc` & raiden. If so, you are finally ready to rumble. Let's do some trades!
@@ -180,10 +201,10 @@ The output of connected peers should contain
 You already received existing orders from the network. You can view these with
 
 ```
-xucli listorders LTC/BTC
+xucli listorders
 ```
 
-Let's execute a test order to trigger a match and execution via atomic swap by e.g. buying 0.5 litecoin with bitcoin
+Let's execute a test order to trigger a match and execution via atomic swap by e.g. buying 0.5 litecoin with 0.0079 bitcoin
 
 ```
 xucli buy 0.5 LTC/BTC 0.0079
@@ -195,13 +216,13 @@ which should result in sth. like
 swapped 0.5 LTC with peer order c0de48a0-0b90-11e9-97c6-95f0014144a4
 ```
 
-Currently the trading bots of xud1, 2 & 3 are configured to simply replace successfully filled and swapped orders. A more realistic, market dynamic behavior will be deployed soon. In a recent upgrade, `xud-simnet` now features larger BTC and LTC lightning channels to support real-world order sizes.
+Currently the trading bots of xud1, 2 & 3 are configured to replace successfully orders when the quantity was completely filled. `xud-simnet` features larger BTC and LTC lightning channels to support real-world order sizes.
 
 ### Updates & useful commands
 
-`xud-simnet-start` automatically checks for updates and installs these. If an update fails or for any other unexpected errors, please [report the issue](https://github.com/ExchangeUnion/xud-simnet/issues) and use `xud-simnet-stop`, `xud-simnet-clean`, `rm -rf xud-simnet` and install from scratch.
+`xud-simnet-start` automatically checks for updates and installs these. If an update fails or for any other unexpected errors, please [report the issue](https://github.com/ExchangeUnion/xud-simnet/issues). Optionally use `xud-simnet-stop`, `xud-simnet-clean`, `rm -rf xud-simnet` and install from scratch.
 
-For always up-to-date CLI commands check `xucli --help`. 
+For always up-to-date CLI commands, check `xucli --help`. 
 
 Restart the simnet environment with `xud-simnet-restart`. If you want to control the underlying `lnd`, `btcd` or `ltcd` clients type `alias` to see aliases set by the `xud-simnet` scripts. to e.g. call `getinfo` for the BTC LND this would be `lndbtc-lncli getinfo`.
 
@@ -209,4 +230,4 @@ Restart the simnet environment with `xud-simnet-restart`. If you want to control
 
 `xud` is in alpha stage, as well as this guide. Please help us to improve by opening issues (or even better PRs) for [xud](https://github.com/ExchangeUnion/xud/issues), the [simnet](https://github.com/ExchangeUnion/xud-simnet/issues) and this [wiki](https://github.com/ExchangeUnion/xud-wiki/issues).
 
-Feel like talking? Chat with us on [Gitter](https://gitter.im/exchangeunion/xud-testing)!
+Feel like talking? Chat with us on [Discord](https://discord.gg/YgDhMSn)!
