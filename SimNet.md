@@ -1,6 +1,4 @@
-# SimNet Installation
-
-We recommend [Docker](https://github.com/ExchangeUnion/xud/wiki/Docker) to use `xud-simnet` since it doesn't require installation of any dependencies. For a native installation using various dependencies, follow the guide below.
+We recommend [Docker](https://github.com/ExchangeUnion/xud/wiki/Docker) to use `xud-simnet` since it doesn't require installation of `xud` or any dependencies. For a native installation using various dependencies, follow the guide below.
 
 ## Goal
 
