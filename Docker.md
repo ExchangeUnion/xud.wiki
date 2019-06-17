@@ -6,6 +6,7 @@ Status: in development
 Status: in development
 Recommended disk size: >=5 GB
 * **testnet** (bitcoin testnet 3, litecoind testnet 4, ropsten)
+
 Status: in development
 Recommended disk size: >=120 GB
 * reckless trading on **mainnet**
