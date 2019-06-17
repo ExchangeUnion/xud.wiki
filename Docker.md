@@ -2,9 +2,7 @@ This article explains how to use [`xud-docker`](https://github.com/ExchangeUnion
 
 * **regtest** (producing blocks locally)
 Status: in development
-* **simnet** (private chains maintained by exchange union cloud instances, automatic channel management and allocation of coins, trading against bots)
-Status: in development
-Recommended disk size: >=5 GB
+* **simnet** (private chains maintained by exchange union cloud instances, automatic channel management and allocation of coins, trading against bots) | Status: in development | Recommended disk size: >=5 GB
 * **testnet** (bitcoin testnet 3, litecoind testnet 4, ropsten)
 
 Status: in development
