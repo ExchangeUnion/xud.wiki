@@ -43,6 +43,7 @@ bash ~/xud.sh
 This guides you through a setup on first run, pulls necessary containers, syncs chains and gets you into `xud ctl` when all is up and ready. `xud ctl` takes [`xucli` commands](https://api.exchangeunion.com) and some more, like `status` to check on the underlying clients like `bitcoind`, `litecoind` or `geth`. Once the `xud` environment is setup and ready, `xud ctl` is 
 
 Permanently set xud alias to launch `xud ctl` from anywhere:
+
 Add the line `alias xud="bash ~/xud.sh` to the end of `~/.bashrc`, then run `source ~/.bashrc`.
 
 To inspect logs
