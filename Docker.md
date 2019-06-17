@@ -1,13 +1,13 @@
 This article explains how to use [`xud-docker`](https://github.com/ExchangeUnion/xud-docker), a 0-install containerized [xud](https://github.com/ExchangeUnion/xud) environment for
+
 * development with **regtest** (producing blocks locally)
 Status: **in development**
 * playing on our **simnet** (private chains maintained by exchange union cloud instances, automatic channel management and allocation of coins, trading against bots)
-Status: **live**
+Status: **in development**
 * real-world playing on **testnet**
 Status: **in development**
 * reckless trading on **mainnet**
-Status: **in development**how to use
-
+Status: **in development**
 
 
 ### Requirements
