@@ -44,7 +44,7 @@ This guides you through a setup on first run, pulls necessary containers, syncs 
 
 Permanently set xud alias to launch `xud ctl` from anywhere:
 
-Add the line `alias xud="bash ~/xud.sh` to the end of `~/.bashrc`, then run `source ~/.bashrc`.
+Add the line `alias xud="bash ~/xud.sh"` to the end of `~/.bashrc`, then run `source ~/.bashrc`.
 
 To inspect logs
 ```bash
