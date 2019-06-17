@@ -1,15 +1,9 @@
 This article explains how to use [`xud-docker`](https://github.com/ExchangeUnion/xud-docker), a 0-install containerized [xud](https://github.com/ExchangeUnion/xud) environment for
 
-* **regtest** (producing blocks locally)
-Status: in development
-* **simnet** (private chains maintained by exchange union cloud instances, automatic channel management and allocation of coins, trading against bots) | Status: in development | Recommended disk size: >=5 GB
-* **testnet** (bitcoin testnet 3, litecoind testnet 4, ropsten)
-
-Status: in development
-Recommended disk size: >=120 GB
-* reckless trading on **mainnet**
-Status: **in development**
-
+* **regtest**: producing blocks locally, mainly for development | Status: in development
+* **simnet**: private chains maintained by exchange union cloud instances, automatic channel management and allocation of coins, trading against bots | Status: in development | Recommended disk size: >=5 GB
+* **testnet**: bitcoin testnet 3, litecoind testnet 4, ropsten | Status: in development | Recommended disk size: >=120 GB
+* **mainnet**: only with #reckless hat on | Status: in development | Recommended disk size: >=500 GB
 
 ### Requirements
 
