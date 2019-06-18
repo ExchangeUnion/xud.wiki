@@ -46,20 +46,23 @@ To inspect logs
 #Simnet
 docker-compose logs -f btcd/ltcd/geth/lndbtc/lndltc/raiden/xud
 #Testnet
-docker-compose logs -f bitcoind/litecoind/parity/lndbtc/lndltc/raiden/xud
+docker-compose logs -f bitcoind/litecoind/geth/lndbtc/lndltc/raiden/xud
 ```
 
-Shutdown th environment and remove containers
-```bash
-docker-compose down
-```
-
-Blockchain/wallet data is stored in
+Blockchain & wallet data is stored in
 ```bash
 #Simnet
 ~/.xud-docker/simnet/data
 #Testnet
 ~/.xud-docker/testnet/data
+```
+
+Shutdown environment, remove containers & all data
+```bash
+docker-compose down
+# caution: this step removes all `xud` blockchain and wallet data from your system
+rm -rf ~/.xud-docker/
+rm -rf ~/xud.sh
 ```
 
 ### References
