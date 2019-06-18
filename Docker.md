@@ -44,12 +44,22 @@ Add the line `alias xud="bash ~/xud.sh"` to the end of `~/.bashrc`, then run `so
 To inspect logs
 ```bash
 #Simnet
-docker-compose logs -f btcd/ltcd/lndbtc/lndltc/xud
+docker-compose logs -f btcd/ltcd/geth/lndbtc/lndltc/raiden/xud
+#Testnet
+docker-compose logs -f bitcoind/litecoind/parity/lndbtc/lndltc/raiden/xud
 ```
 
 Shutdown th environment and remove containers
 ```bash
 docker-compose down
+```
+
+Blockchain/wallet data is stored in
+```bash
+#Simnet
+~/.xud-docker/simnet/data
+#Testnet
+~/.xud-docker/testnet/data
 ```
 
 ### References
