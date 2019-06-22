@@ -35,7 +35,38 @@ curl https://raw.githubusercontent.com/ExchangeUnion/xud-docker/master/xud.sh -o
 bash ~/xud.sh
  
 ```
-This guides you through a setup on first run, pulls necessary containers, syncs chains and gets you into `xud ctl` when all is up and ready. `xud ctl` takes [`xucli` commands](https://api.exchangeunion.com) and some more, like `status` to check on the underlying clients like `bitcoind`, `litecoind` or `geth`. Once the `xud` environment is setup and ready, `xud ctl` is 
+This guides you through a setup on first run, pulls necessary containers, syncs chains and gets you into
+```
+                           .___           __  .__   
+          ___  _____ __  __| _/     _____/  |_|  |  
+          \  \/  /  |  \/ __ |    _/ ___\   __\  |  
+           >    <|  |  / /_/ |    \  \___|  | |  |__
+          /__/\_ \____/\____ |     \___  >__| |____/
+                \/          \/         \/           
+--------------------------------------------------------------
+```
+when all is up and ready. `xud ctl` takes [`xucli` commands](https://api.exchangeunion.com), the `status` command to check on L1 & L2 clients
+```
+btc	Ready
+lndbtc	Ready
+ltc	Syncing 2.40% (26887/1116528)
+lndltc	Waiting for sync
+parity	Syncing 42.61% (2489756/5842588)
+raiden	Waiting for sync
+xud	Waiting for sync
+```
+and allows to use all underlying client's cli:
+```
+#Testnet
+bitcoin-cli --help
+lndbtc-lncli --help
+litecoin-cli --help
+lndltc-lncli --help
+parity --help
+raiden --help
+xucli --help
+```
+Once everything is up and running, you can check existing orders of your connected peers with `xucli orderbook`.
 
 Permanently set xud alias to launch `xud ctl` from anywhere:
 
@@ -44,9 +75,9 @@ Add the line `alias xud="bash ~/xud.sh"` to the end of `~/.bashrc`, then run `so
 To inspect logs
 ```bash
 #Simnet
-docker-compose logs -f btcd/ltcd/geth/lndbtc/lndltc/raiden/xud
+docker-compose logs -f --tail 100 btcd/ltcd/geth/lndbtc/lndltc/raiden/xud
 #Testnet
-docker-compose logs -f bitcoind/litecoind/geth/lndbtc/lndltc/raiden/xud
+docker-compose logs -f --tail 100 bitcoind/litecoind/parity/lndbtc/lndltc/raiden/xud
 ```
 
 Blockchain & wallet data is stored in
@@ -57,10 +88,10 @@ Blockchain & wallet data is stored in
 ~/.xud-docker/testnet/data
 ```
 
-Shutdown environment, remove containers & all data
+Shutdown environment & remove all data
 ```bash
 docker-compose down
-# caution: this step removes all `xud` blockchain and wallet data from your system
+# Use with caution: this step removes all `xud` blockchain and wallet data from your system. If you still have channels open or lost your seed mnemonic, you are risking to loose funds.
 rm -rf ~/.xud-docker/
 rm -rf ~/xud.sh
 ```
@@ -69,11 +100,12 @@ rm -rf ~/xud.sh
 Simnet only:
 * [btcd config options](https://godoc.org/github.com/btcsuite/btcd)
 * [ltcd config options](https://godoc.org/github.com/ltcsuite/ltcd)
+* [geth config options](https://github.com/ethereum/go-ethereum/blob/master/README.md)
 
-All others:
+Testnet/Mainnet:
 * [bitcoind config options](https://github.com/bitcoin/bitcoin/blob/master/share/examples/bitcoin.conf)
 * [litecoind config options](https://litecoin.info/index.php/Litecoin.conf#litecoin.conf_Configuration_File)
-* [geth config options](https://github.com/ethereum/go-ethereum/blob/master/README.md)
+* [parity config options](https://wiki.parity.io/Configuring-Parity-Ethereum)
 * [lnd config options](https://github.com/lightningnetwork/lnd/blob/master/sample-lnd.conf)
 * [raiden config options](https://raiden-network.readthedocs.io/en/stable/config_file.html)
 * [xud config options](https://github.com/ExchangeUnion/xud/blob/master/sample-xud.conf)
