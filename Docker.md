@@ -46,7 +46,7 @@ This guides you through a setup on first run, pulls all containers, starts synci
 --------------------------------------------------------------
 ```
 `xud ctl` takes [`xucli` commands](https://api.exchangeunion.com), like `getinfo`. The `status` command shows status of underlying clients:
-```
+```bash
 btc	Ready
 lndbtc	Ready
 ltc	Syncing 2.40% (26887/1116528)
@@ -56,7 +56,7 @@ raiden	Waiting for sync
 xud	Waiting for sync
 ```
 Additionally, `xud ctl` allows to use an underlying client's cli:
-```
+```bash
 #Testnet/Mainnet
 bitcoin-cli --help
 lndbtc-lncli --help
