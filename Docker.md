@@ -35,7 +35,7 @@ curl https://raw.githubusercontent.com/ExchangeUnion/xud-docker/master/xud.sh -o
 bash ~/xud.sh
  
 ```
-This guides you through a setup on first run, pulls necessary containers, syncs chains and gets you into
+This guides you through a setup on first run, pulls all containers, starts syncing chains and opens
 ```
                            .___           __  .__   
           ___  _____ __  __| _/     _____/  |_|  |  
@@ -45,7 +45,7 @@ This guides you through a setup on first run, pulls necessary containers, syncs 
                 \/          \/         \/           
 --------------------------------------------------------------
 ```
-when all is up and ready. `xud ctl` takes [`xucli` commands](https://api.exchangeunion.com), the `status` command to check on L1 & L2 clients
+`xud ctl` takes [`xucli` commands](https://api.exchangeunion.com), like `getinfo`. The `status` command shows status of underlying clients:
 ```
 btc	Ready
 lndbtc	Ready
@@ -55,9 +55,9 @@ parity	Syncing 42.61% (2489756/5842588)
 raiden	Waiting for sync
 xud	Waiting for sync
 ```
-and allows to use all underlying client's cli:
+Additionally, `xud ctl` allows to use an underlying client's cli:
 ```
-#Testnet
+#Testnet/Mainnet
 bitcoin-cli --help
 lndbtc-lncli --help
 litecoin-cli --help
@@ -66,7 +66,7 @@ parity --help
 raiden --help
 xucli --help
 ```
-Once everything is up and running, you can check existing orders of your connected peers with `xucli orderbook`.
+Once everything is up and running, you can check existing orders of your connected peers with `xucli orderbook` and issue e.g. a buy order of 1 ltc with `buy 1 ltc/btc 0.01`.
 
 Permanently set xud alias to launch `xud ctl` from anywhere:
 
