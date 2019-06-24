@@ -45,7 +45,9 @@ This guides you through a setup on first run, pulls all containers, starts synci
                 \/          \/         \/           
 --------------------------------------------------------------
 ```
-`xud ctl` takes [`xucli` commands](https://api.exchangeunion.com), like `getinfo`. The `status` command shows status of underlying clients:
+`xud ctl` takes [`xucli` commands](https://api.exchangeunion.com), like `getinfo` or `orderbook`.
+
+The `status` command shows status of underlying clients, which is useful to track the sync status for testnet & mainnet:
 ```bash
 btc	Ready
 lndbtc	Ready
@@ -55,6 +57,11 @@ parity	Syncing 42.61% (2489756/5842588)
 raiden	Waiting for sync
 xud	Waiting for sync
 ```
+
+### Other useful things
+
+We recommend to open ports 8885 (`xud`), 9735 (`lndbtc`) & 10735 (`lndltc`) to enable other peers to open channels to you. Simnet does not necessarily need this.
+
 Additionally, `xud ctl` allows to use an underlying client's cli:
 ```bash
 #Testnet/Mainnet
