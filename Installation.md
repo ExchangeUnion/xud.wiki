@@ -1,8 +1,8 @@
-This page contains detailed instructions on installing `xud`. Instructions for installing via Docker can be found [here](https://github.com/ExchangeUnion/xud/wiki/Docker).
+This page contains instructions for installing `xud` natively, without treating setup of dependencies like `bitcoind` and `lnd`. It is mainly intended for developers. For all other users, we recommend our streamlined 0-install setup via [docker](https://github.com/ExchangeUnion/xud/wiki/Docker).
 
 ## Requirements
 
-Make sure to have [Node.js](https://nodejs.org/en/download/) installed, v8.11.3 or higher.
+Make sure to have [Node.js](https://nodejs.org/en/download/) installed, v10.15.3 or higher.
 
 ## Cloning from GitHub
 
