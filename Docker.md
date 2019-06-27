@@ -59,7 +59,7 @@ xud	Waiting for sync
 ```
 ### Beware
 
-Raiden currently requires direct channels with trading partners to swap reliably. We have a check in place, that discards raiden-related orders (all pairs which include WETH, DAI...), if `xud` can't find a direct channel to the trading partner. You can switch this check off by setting `raidenDirectChannelChecks=false` in your `xud.conf`. [Explainer of the issue](https://github.com/ExchangeUnion/xud/issues/1068).
+Raiden currently requires direct channels with trading partners to swap reliably. We have a temporary check in place, that discards raiden-related orders (all pairs which include WETH, DAI...), if `xud` can't find a direct channel to the trading partner. You can switch this check off by setting `raidenDirectChannelChecks=false` in your `xud.conf`. Before you do that, read [this explainer of the issue](https://github.com/ExchangeUnion/xud/issues/1068).
 
 ### Other useful things
 
