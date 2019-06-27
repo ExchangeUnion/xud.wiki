@@ -1,9 +1,9 @@
 This article explains how to use [`xud-docker`](https://github.com/ExchangeUnion/xud-docker), a 0-install containerized [xud](https://github.com/ExchangeUnion/xud) environment for
 
-* **regtest**: producing blocks locally, mainly for development | Status: `not available`
-* **simnet**: private chains maintained by exchange union cloud instances, automatic channel management and allocation of coins, trading against bots | Status: `in development` | Setup time: `~15 mins` | Recommended disk size: `>=5 GB`
-* **testnet**: bitcoin testnet 3, litecoin testnet 4, ethereum ropsten | Status: `in development` | Setup time: `~5-10h` | Recommended disk size: `>=120 GB`
-* **mainnet**: put your #reckless hat on | Status: `in development` | Setup time: `~1-3 days` | Recommended disk size: `>=500 GB`
+* **simnet**: this is where you start - private chains maintained by exchange union cloud instances, automatic channel management and allocation of coins, trading against bots | Status: `in development` | Setup time: `~15 mins` | Recommended available disk space: `5 GB`
+* **testnet**: bitcoin testnet 3, litecoin testnet 4, ethereum ropsten | Status: `in development` | Setup time: `~5-10h` | Recommended available disk space: `120 GB`
+* **mainnet**: put your #reckless hat on | Status: `in development` | Setup time: `~1-3 days` | Recommended available disk space: `500 GB`
+* **regtest**: producing blocks locally | mainly for development | Status: `not available`
 
 ### Requirements
 
@@ -23,7 +23,7 @@ docker-compose version 1.24.0, build 0aa59064
 ```
 $ docker run hello-world
 ```
-If this doesn't work, [check here](https://docs.docker.com/install/linux/linux-postinstall/). If you don't have docker installed yet, follow [the official install instructions.](https://docs.docker.com/install/)
+If step 4 doesn't work, [check here](https://docs.docker.com/install/linux/linux-postinstall/). If you don't have docker installed yet, follow [the official install instructions.](https://docs.docker.com/install/)
 
 
 
@@ -57,12 +57,14 @@ parity	Syncing 42.61% (2489756/5842588)
 raiden	Waiting for sync
 xud	Waiting for sync
 ```
+### Beware
+
+Raiden currently requires direct channels with trading partners to swap reliably. We have a check in place, that discards raiden-related orders (all pairs which include WETH, DAI...), if `xud` can't find a direct channel to the trading partner. You can switch this check off by setting `raidenDirectChannelChecks=false` in your `xud.conf`. [Explainer of the issue](https://github.com/ExchangeUnion/xud/issues/1068).
 
 ### Other useful things
 
-We recommend to open ports 8885 (`xud`), 9735 (`lndbtc`) & 10735 (`lndltc`) to enable other peers to open channels to you. Simnet does not necessarily need this.
-
-Additionally, `xud ctl` allows to use an underlying client's cli:
+* We recommend to open ports 8885 (`xud`), 9735 (`lndbtc`) & 10735 (`lndltc`) to enable other peers to open channels to you. Simnet does not necessarily need this.
+* `xud ctl` allows to use an underlying client's cli:
 ```bash
 #Testnet/Mainnet
 bitcoin-cli --help
@@ -73,29 +75,24 @@ parity --help
 raiden --help
 xucli --help
 ```
-Once everything is up and running, you can check existing orders of your connected peers with `xucli orderbook` and issue e.g. a buy order of 1 ltc with `buy 1 ltc/btc 0.01`.
-
-Permanently set xud alias to launch `xud ctl` from anywhere:
-
+* Once everything is up and running, you can check existing orders of your connected peers with `xucli orderbook` and issue e.g. a buy order of 1 ltc with `buy 1 ltc/btc 0.01`.
+* Permanently set xud alias to launch `xud ctl` from anywhere:
 Add the line `alias xud="bash ~/xud.sh"` to the end of `~/.bashrc`, then run `source ~/.bashrc`.
-
-To inspect logs
+* To inspect logs
 ```bash
 #Simnet
 docker-compose logs -f --tail 100 btcd/ltcd/geth/lndbtc/lndltc/raiden/xud
 #Testnet
 docker-compose logs -f --tail 100 bitcoind/litecoind/parity/lndbtc/lndltc/raiden/xud
 ```
-
-Blockchain & wallet data is stored in
+* Blockchain & wallet data is stored in
 ```bash
 #Simnet
 ~/.xud-docker/simnet/data
 #Testnet
 ~/.xud-docker/testnet/data
 ```
-
-Shutdown environment & remove all data
+* Shutdown environment & remove all data
 ```bash
 docker-compose down
 # Use with caution: this step removes all `xud` blockchain and wallet data from your system. If you still have channels open or lost your seed mnemonic, you are risking to loose funds.
