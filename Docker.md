@@ -96,8 +96,6 @@ logs bitcoind/litecoind/parity/lndbtc/lndltc/raiden/xud
 ~/.xud-docker/testnet/data
 #Mainnet
 ~/.xud-docker/mainnet/data
-#Regtest
-~/.xud-docker/regtest/data
 ```
 * Shutdown environment & remove all data
 ```bash
