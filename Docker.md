@@ -47,7 +47,7 @@ This guides you through a setup on first run, pulls all containers, starts synci
 ```
 `xud ctl` takes [`xucli` commands](https://api.exchangeunion.com), like `getinfo` or `orderbook`.
 
-The `status` command shows status of underlying clients, which is useful to track the sync status for testnet & mainnet:
+The `status` command shows status of underlying clients, which is useful to track the sync status for testnet/mainnet:
 ```bash
 btc	Ready
 lndbtc	Ready
@@ -66,6 +66,9 @@ Raiden currently requires direct channels with trading partners to swap reliably
 * We recommend to open ports 8885 (`xud`), 9735 (`lndbtc`) & 10735 (`lndltc`) to enable other peers to open channels to you. Simnet does not necessarily need this.
 * `xud ctl` allows to use an underlying client's cli:
 ```bash
+#Simnet
+ltcctl --help
+
 #Testnet/Mainnet
 bitcoin-cli --help
 lndbtc-lncli --help
@@ -81,9 +84,9 @@ Add the line `alias xud="bash ~/xud.sh"` to the end of `~/.bashrc`, then run `so
 * To inspect logs
 ```bash
 #Simnet
-docker-compose logs -f --tail 100 btcd/ltcd/geth/lndbtc/lndltc/raiden/xud
-#Testnet
-docker-compose logs -f --tail 100 bitcoind/litecoind/parity/lndbtc/lndltc/raiden/xud
+logs ltcd/geth/lndbtc/lndltc/raiden/xud
+#Testnet/Mainnet
+logs bitcoind/litecoind/parity/lndbtc/lndltc/raiden/xud
 ```
 * Blockchain & wallet data is stored in
 ```bash
@@ -91,6 +94,10 @@ docker-compose logs -f --tail 100 bitcoind/litecoind/parity/lndbtc/lndltc/raiden
 ~/.xud-docker/simnet/data
 #Testnet
 ~/.xud-docker/testnet/data
+#Mainnet
+~/.xud-docker/mainnet/data
+#Regtest
+~/.xud-docker/regtest/data
 ```
 * Shutdown environment & remove all data
 ```bash
