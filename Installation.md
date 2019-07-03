@@ -1,4 +1,4 @@
-This page contains instructions for installing `xud` natively, without treating setup of dependencies like `bitcoind` and `lnd`. It is mainly intended for developers. For all other users, we recommend our streamlined setup via [docker](https://github.com/ExchangeUnion/xud/wiki/Docker).
+This page contains instructions for installing `xud` natively, without treating setup of dependencies like `bitcoind` and `lnd`. It is mainly geared towards developers. For all other users, we recommend our streamlined setup via [docker](https://github.com/ExchangeUnion/xud/wiki/Docker).
 
 ## Requirements
 
