@@ -201,7 +201,7 @@ The output of connected peers should contain
 You already received existing orders from the network. You can view these with
 
 ```
-xucli listorders
+xucli orderbook
 ```
 
 Let's execute a test order to trigger a match and execution via atomic swap by e.g. buying 0.5 litecoin with 0.0079 bitcoin
@@ -210,7 +210,7 @@ Let's execute a test order to trigger a match and execution via atomic swap by e
 xucli buy 0.5 LTC/BTC 0.0079
 ```
 
-which should result in sth. like
+which should result in
 
 ```
 swapped 0.5 LTC with peer order c0de48a0-0b90-11e9-97c6-95f0014144a4
