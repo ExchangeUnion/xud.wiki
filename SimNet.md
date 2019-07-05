@@ -27,9 +27,9 @@ Once the setup of `xud-simnet` is completed, you will be able to query pending o
 Make sure you have the below programs installed:
 - [git](https://gist.github.com/derhuerst/1b15ff4652a867391f03#file-linux-md)
 - [make](https://www.cyberciti.biz/faq/debian-linux-install-gnu-gcc-compiler/)
-- [node.js + npm](https://github.com/nodesource/distributions/blob/master/README.md#debinstall) (v10.x)
-- python 3.7
-- go 1.12
+- [node.js + npm](https://github.com/nodesource/distributions/blob/master/README.md#debinstall) (v10.x or higher)
+- python 3.7 or higher
+- go 1.12 or higher
 - killall (`sudo apt-get install psmisc`)
 
 ### Installing Go
