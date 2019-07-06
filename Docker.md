@@ -7,7 +7,7 @@ This article explains how to use [`xud-docker`](https://github.com/ExchangeUnion
 
 ### Requirements
 
-1. Linux, macOS or [Windows with WSL 2](https://devblogs.microsoft.com/commandline/wsl-2-is-now-available-in-windows-insiders/).
+1. Linux, macOS or [Windows with WSL 2](https://docs.microsoft.com/en-us/windows/wsl/wsl2-install).
 
 2. docker >= 18.09
 ```
