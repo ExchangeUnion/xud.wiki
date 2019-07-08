@@ -106,11 +106,6 @@ rm -rf ~/xud.sh
 ```
 
 ### References
-Simnet only:
-* [ltcd config options](https://godoc.org/github.com/ltcsuite/ltcd)
-* [geth config options](https://github.com/ethereum/go-ethereum/blob/master/README.md)
-
-Testnet/Mainnet:
 * [bitcoind config options](https://github.com/bitcoin/bitcoin/blob/master/share/examples/bitcoin.conf)
 * [litecoind config options](https://litecoin.info/index.php/Litecoin.conf#litecoin.conf_Configuration_File)
 * [parity config options](https://wiki.parity.io/Configuring-Parity-Ethereum)
