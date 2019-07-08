@@ -7,7 +7,7 @@ This article explains how to use [`xud-docker`](https://github.com/ExchangeUnion
 
 ### Requirements
 
-1. Linux, macOS or [Windows with WSL 2](https://docs.microsoft.com/en-us/windows/wsl/wsl2-install).
+1. Linux, macOS or [Windows with WSL 2](https://docs.microsoft.com/en-us/windows/wsl/wsl2-install)
 
 2. docker >= 18.09
 ```
@@ -19,7 +19,7 @@ Docker version 18.09.6, build 481bc77
 $ docker-compose --version
 docker-compose version 1.24.0, build 0aa59064
 ```
-4. current user can run docker without sudo
+4. current user can run docker (without sudo)
 ```
 $ docker run hello-world
 ```
