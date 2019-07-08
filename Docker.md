@@ -107,7 +107,6 @@ rm -rf ~/xud.sh
 
 ### References
 Simnet only:
-* [btcd config options](https://godoc.org/github.com/btcsuite/btcd)
 * [ltcd config options](https://godoc.org/github.com/ltcsuite/ltcd)
 * [geth config options](https://github.com/ethereum/go-ethereum/blob/master/README.md)
 
