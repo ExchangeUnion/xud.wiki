@@ -88,6 +88,8 @@ logs ltcd/geth/lndbtc/lndltc/raiden/xud
 #Testnet/Mainnet
 logs bitcoind/litecoind/parity/lndbtc/lndltc/raiden/xud
 ```
+use `logs -f` if you want to follow the log live.
+
 * Blockchain & wallet data is stored in
 ```bash
 #Simnet
