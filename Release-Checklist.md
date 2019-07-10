@@ -5,4 +5,4 @@
 - [ ] npm run typedoc
 - [ ] npm run slate
 - [ ] update dockerhub images
-- [ ] Blog Post (optional), Blockfolio Signal, Telegram, Tweet, WeChat
+- [ ] Blog Post (optional), BF Signal, Telegram, Tweet, WeChat
