@@ -224,7 +224,7 @@ Currently the trading bots of xud1, 2 & 3 are configured to replace successfully
 
 For always up-to-date CLI commands, check `xucli --help`. 
 
-Restart the simnet environment with `xud-simnet-restart`. If you want to control the underlying `lnd`, `btcd` or `ltcd` clients type `alias` to see aliases set by the `xud-simnet` scripts. to e.g. call `getinfo` for `lndbtc` this would be `lndbtc-lncli getinfo`.
+Restart the simnet environment with `xud-simnet-restart`. If you want to control the underlying `lnd` or `ltcd` clients, type `alias` to see aliases set by the `xud-simnet` scripts. to e.g. call `getinfo` for `lndbtc` this would be `lndbtc-lncli getinfo`.
 
 ### Help us to improve!
 
