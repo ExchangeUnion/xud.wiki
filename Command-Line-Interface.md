@@ -52,7 +52,7 @@ Options:
 Calling any one of the commands above with the `--help` flag will output additional instructions for that particular command.
 
 Examples for commands:
-```
+```bash
 # Manually connect to another xud instance (has to be running the same network: simnet/testnet/mainnet)
 ./xucli connect 02d8ac24fe2952d0d4c9eaa188a1d51ae4d80879fa311a3729a23a15b24f121d6c@xud1.testnet.exchangeunion.com:8885
 
