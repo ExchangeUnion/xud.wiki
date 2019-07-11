@@ -12,9 +12,9 @@ Once the setup of `xud-simnet` is completed, you will be able to query pending o
 
 `xud-simnet` spins up several components on your machine which together provide support for exchanging order information and executing atomic swaps between BTC and LTC on the lightning network. It will setup the following components:
 
-- `neutrino` - light node, connected to the bitcoin simnet chain (mined by our btcd instance)
-- `ltcd` - full node, connected to the litecoin simnet chain
-- `geth` - full node (remote, hosted by us), mining the ethereum simnet chain
+- `neutrino` - light node, connecting to our remote btcd instance (which is mining the bitcoin simnet chain)
+- `ltcd` - local full node, connected to the litecoin simnet chain
+- `geth` - connecting to our remote geth instance (which is mining the ethereum simnet chain)
 - `lndbtc` - payment channel implementation for the bitcoin network
 - `lndltc` - payment channel implementation for the litecoin network
 - `raiden` - payment channel implementation for the ethereum network
