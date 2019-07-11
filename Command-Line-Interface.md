@@ -54,11 +54,11 @@ Calling any one of the commands above with the `--help` flag will output additio
 Examples for commands:
 ```bash
 # Manually connect to another xud instance (has to be running the same network: simnet/testnet/mainnet)
-./xucli connect 02d8ac24fe2952d0d4c9eaa188a1d51ae4d80879fa311a3729a23a15b24f121d6c@xud1.testnet.exchangeunion.com:8885
+$ xucli connect 02d8ac24fe2952d0d4c9eaa188a1d51ae4d80879fa311a3729a23a15b24f121d6c@xud1.testnet.exchangeunion.com:8885
 
 # Places a new limit order BUYING 10 LTC for a price of 0.0079 BTC per LTC
-./xucli buy 10 LTC/BTC 0.0079
+$ xucli buy 10 LTC/BTC 0.0079
 
 # Places a new limit order SELLING 2 LTC for the best market price
-./xucli sell 5 LTC/BTC market
+$ xucli sell 5 LTC/BTC market
 ```
