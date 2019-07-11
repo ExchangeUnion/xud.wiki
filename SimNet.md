@@ -2,23 +2,23 @@ We recommend to use the [xud-docker](https://github.com/ExchangeUnion/xud/wiki/D
 
 ## Goal
 
-This guide describes how to setup `xud` and connect to and trade on the XUD Simulation Network (`xud-simnet`). It should take about 30 minutes to complete all steps.
+This guide describes how to setup `xud` and connect to and trade on the XUD Simulation Network (`xud-simnet`). It should take about 15 minutes to complete all steps.
 
 `xud` is in alpha stage and the `xud-simnet` aims to give interested individuals an early 'look & feel' of how things will work lateron with a convenient, mostly automated setup. The `xud-simnet` uses magic simnet coins at all times.
 
-Once the setup of `xud-simnet` is completed, you will be able to query pending orders, place orders, and experiment with `xud`'s rich set of commands. When a match is found in the network, your orders will automatically be executed via cross-chain atomic swaps. `xud-simnet` currently supports atomic swaps between BTC, LTC & some ERC20 tokens. This guide will show how to install dependencies like `go` and how to use `xud-simnet` to automatically setup bitcoin, litecoin & ethereum daemons, lightning daemons (LND) for bitcoin (BTC) and litecoin (LTC), raiden for ERC20 tokens, `xud` and finally connect to `xud-simnet`. This guide is written for Linux & macOS and suitable for everyone that knows how to use a command line.
+Once the setup of `xud-simnet` is completed, you will be able to query pending orders, place orders, and experiment with `xud`'s rich set of commands (`xucli --help`). When a match is found in the network, your orders will automatically be executed & settled instantly via an atomic swap. `xud-simnet` currently supports atomic swaps between BTC, LTC & ERC20 tokens. This guide will show how to install dependencies like `go` and how to use the `xud-simnet` to automatically setup bitcoin, litecoin & ethereum daemons, lightning daemons (LND) for bitcoin (BTC) and litecoin (LTC), raiden for ERC20 tokens, `xud` and finally connect to `xud-simnet`. This guide is written for Linux, macOS and Windows' [WSL 2](https://docs.microsoft.com/en-us/windows/wsl/wsl2-install) and suitable for everyone that knows how to use a command line.
 
 ## Describing the Setup
 
 `xud-simnet` spins up several components on your machine which together provide support for exchanging order information and executing atomic swaps between BTC and LTC on the lightning network. It will setup the following components:
 
-- `BTCD` - full node, connected to the BTC chain
-- `LTCD` - full node, connected to the LTC chain
-- `GETH` - full node (remote, hosted by us), connected to the ETH chain
-- `LND-BTC` - payment channel implementation for the BTC network
-- `LND-LTC` - payment channel implementation for the LTC network
-- `Raiden` - payment channel implementation for the ETH network
-- `XUD` - Exchange Union's decentralized exchange layer
+- `neutrino` - light node, connected to the bitcoin simnet chain (mined by our btcd instance)
+- `ltcd` - full node, connected to the litecoin simnet chain
+- `geth` - full node (remote, hosted by us), mining the ethereum simnet chain
+- `lndbtc` - payment channel implementation for the bitcoin network
+- `lndltc` - payment channel implementation for the litecoin network
+- `raiden` - payment channel implementation for the ethereum network
+- `xud` - Exchange Union's decentralized exchange layer, managing orders and clients above
 
 ## Installation 
 
@@ -90,7 +90,7 @@ You can start all components with
 xud-simnet-start
 ```
 
-Since `btcd`, `ltcd` & `geth` need to sync the blocks of the XUD simnet when started for the first time, it could take some minutes until you see `Ready!`. As long as you see the process advancing in the terminal, we'd ask you to be patient and keep the process running.
+Since `btcd` & `ltcd` need to sync the blocks of the simnet when started for the first time, it could take some minutes until you see `Ready!`. As long as you see the process advancing in the terminal, we'd ask you to be patient and keep the process running.
 
 ### Stopping
 
@@ -220,11 +220,11 @@ Currently the trading bots of xud1, 2 & 3 are configured to replace successfully
 
 ### Updates & useful commands
 
-`xud-simnet-start` automatically checks for updates and installs these. If an update fails or for any other unexpected errors, please [report the issue](https://github.com/ExchangeUnion/xud-simnet/issues). Optionally use `xud-simnet-stop`, `xud-simnet-clean`, `rm -rf xud-simnet` and install from scratch.
+`xud-simnet-start` automatically checks for updates and installs these. If an update fails or for any other unexpected errors, please [report the issue](https://github.com/ExchangeUnion/xud-simnet/issues). Optionally use `xud-simnet-stop`, `xud-simnet-clean`, `rm -rf ~/xud-simnet` and install from scratch.
 
 For always up-to-date CLI commands, check `xucli --help`. 
 
-Restart the simnet environment with `xud-simnet-restart`. If you want to control the underlying `lnd`, `btcd` or `ltcd` clients type `alias` to see aliases set by the `xud-simnet` scripts. to e.g. call `getinfo` for the BTC LND this would be `lndbtc-lncli getinfo`.
+Restart the simnet environment with `xud-simnet-restart`. If you want to control the underlying `lnd`, `btcd` or `ltcd` clients type `alias` to see aliases set by the `xud-simnet` scripts. to e.g. call `getinfo` for `lndbtc` this would be `lndbtc-lncli getinfo`.
 
 ### Help us to improve!
 
