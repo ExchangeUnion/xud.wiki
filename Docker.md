@@ -1,8 +1,11 @@
 This article explains how to use [`xud-docker`](https://github.com/ExchangeUnion/xud-docker), a containerized [xud](https://github.com/ExchangeUnion/xud) environment for
 
-**Simnet**: this is where you start - private chains maintained by exchange union cloud instances, automatic channel management and allocation of coins, trading against bots
+#### Simnet
+This is where you start - private chains maintained by exchange union cloud instances, automatic channel management and allocation of coins, trading against bots
 
 Status: `live` | Setup time: `~15 mins` | Recommended available disk space: `5 GB`
+
+
 
 **Testnet**: bitcoin testnet 3, litecoin testnet 4, ethereum ropsten
 
