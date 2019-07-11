@@ -5,17 +5,18 @@ This is where you start - private chains maintained by exchange union cloud inst
 
 Status: `live` | Setup time: `~15 mins` | Recommended available disk space: `5 GB`
 
-
-
-**Testnet**: bitcoin testnet 3, litecoin testnet 4, ethereum ropsten
+#### Testnet
+bitcoin testnet 3, litecoin testnet 4, ethereum ropsten
 
 Status: `live` | Setup time: `~5-10h` | Recommended available disk space: `120 GB`
 
-**Mainnet**: put your #reckless hat on
+#### Mainnet
+Put your #reckless hat on
 
 Status: `in development` | Setup time: `~1-3 days` | Recommended available disk space: `500 GB`
 
-**Regtest**: producing blocks locally, mainly for development
+#### Regtest
+Producing blocks locally, mainly for development
 
 Status: `not available`| Setup time: `fast` | Recommended available disk space: `1 GB`
 
