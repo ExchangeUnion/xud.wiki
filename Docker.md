@@ -40,7 +40,7 @@ docker-compose version 1.24.0, build 0aa59064
 ```
 $ docker run hello-world
 ```
-If step 4 fails [check these instructions](https://docs.docker.com/install/linux/linux-postinstall/). If you do not have docker installed yet, follow the official install instructions for [docker](https://docs.docker.com/install/) and [docker-compose](https://docs.docker.com/compose/install/).
+If step 5 fails [check these instructions](https://docs.docker.com/install/linux/linux-postinstall/). If you do not have docker installed yet, follow the official install instructions for [docker](https://docs.docker.com/install/) and [docker-compose](https://docs.docker.com/compose/install/).
 
 
 ### How to run
