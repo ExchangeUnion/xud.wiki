@@ -22,7 +22,7 @@ Status: `not available`| Setup time: `fast` | Recommended available disk space: 
 
 ### Requirements
 
-1. Linux, macOS or [Windows with WSL 2](https://docs.microsoft.com/en-us/windows/wsl/wsl2-install)
+1. Linux, macOS or [Windows with WSL 2](https://docs.microsoft.com/en-us/windows/wsl/wsl2-install). 4GB of RAM (we saw some weird container states on lower RAM)
 
 2. docker >= 18.09
 ```
