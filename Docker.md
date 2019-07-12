@@ -22,19 +22,21 @@ Status: `not available`| Setup time: `fast` | Recommended available disk space: 
 
 ### Requirements
 
-1. Linux, macOS or [Windows with WSL 2](https://docs.microsoft.com/en-us/windows/wsl/wsl2-install). 4GB of RAM (we saw some weird container states on lower RAM)
+1. Linux, macOS or [Windows with WSL 2](https://docs.microsoft.com/en-us/windows/wsl/wsl2-install).
 
-2. docker >= 18.09
+2. 4GB RAM (we saw some weird container states with less)
+
+3. docker >= 18.09
 ```
 $ docker --version
 Docker version 18.09.6, build 481bc77
 ```
-3. docker-compose >= 1.24
+4. docker-compose >= 1.24
 ```
 $ docker-compose --version
 docker-compose version 1.24.0, build 0aa59064
 ```
-4. current user can run docker (without sudo)
+5. current user can run docker (without sudo)
 ```
 $ docker run hello-world
 ```
