@@ -120,7 +120,7 @@ docker-compose down
 rm -rf ~/.xud-docker/
 rm -rf ~/xud.sh
 ```
-* Check [known issues](https://github.com/ExchangeUnion/xud-docker/issues)
+* [Known issues](https://github.com/ExchangeUnion/xud-docker/issues)
 
 ### References
 * [bitcoind config options](https://github.com/bitcoin/bitcoin/blob/master/share/examples/bitcoin.conf)
