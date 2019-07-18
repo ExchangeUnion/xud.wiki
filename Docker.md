@@ -6,7 +6,7 @@ This is where you start - private chains maintained by exchange union cloud inst
 Status: `live` | Setup time: `~15 mins` | Recommended available disk space: `5 GB`
 
 #### Testnet
-bitcoin testnet 3, litecoin testnet 4, ethereum ropsten
+bitcoin testnet 3, litecoin testnet 4, ethereum ropsten. Faucets: [t-BTC](https://coinfaucet.eu/en/btc-testnet/), [t-LTC](https://faucet.xblau.com/), t-ETH [1](https://faucet.ropsten.be/) & [2](https://faucet.metamask.io/).
 
 Status: `live` | Setup time: `~5-10h` | Recommended available disk space: `120 GB`
 
