@@ -1,7 +1,7 @@
 This article explains how to use [`xud-docker`](https://github.com/ExchangeUnion/xud-docker), a containerized [xud](https://github.com/ExchangeUnion/xud) environment for
 
 #### Simnet
-This is where you start - private chains maintained by exchange union cloud instances, automatic opening of channels and allocation of coins & tokens, trading against bots. [Known issues 1](https://github.com/ExchangeUnion/xud-docker/issues/82)) & [2](https://github.com/ExchangeUnion/xud-docker/issues/87) currently make it advisable to restart the setup after starting for the first time (`down`, `exit` `bash ~/xud.sh`).
+This is where you start - private chains maintained by exchange union cloud instances, automatic opening of channels and allocation of coins & tokens, trading against bots. [Known issues 1](https://github.com/ExchangeUnion/xud-docker/issues/82) & [2](https://github.com/ExchangeUnion/xud-docker/issues/87) currently make it advisable to restart the setup after starting for the first time (`down`, `exit` `bash ~/xud.sh`).
 
 Status: `live` | Setup time: `~15 mins` | Recommended available disk space: `5 GB`
 
