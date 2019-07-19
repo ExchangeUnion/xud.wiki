@@ -1,12 +1,12 @@
 This article explains how to use [`xud-docker`](https://github.com/ExchangeUnion/xud-docker), a containerized [xud](https://github.com/ExchangeUnion/xud) environment for
 
 #### Simnet
-This is where you start - private chains maintained by exchange union cloud instances, automatic opening of channels and allocation of coins & tokens, trading against bots
+This is where you start - private chains maintained by exchange union cloud instances, automatic opening of channels and allocation of coins & tokens, trading against bots. [Known issues 1](https://github.com/ExchangeUnion/xud-docker/issues/82)) & [2](https://github.com/ExchangeUnion/xud-docker/issues/87) currently make it advisable to restart the setup after starting for the first time (`down`, `exit` `bash ~/xud.sh`).
 
 Status: `live` | Setup time: `~15 mins` | Recommended available disk space: `5 GB`
 
 #### Testnet
-bitcoin testnet 3, litecoin testnet 4, ethereum ropsten. Faucets: [t-BTC](https://coinfaucet.eu/en/btc-testnet/), [t-LTC](https://faucet.xblau.com/), [t-ETH 1](https://faucet.ropsten.be/) & [2](https://faucet.metamask.io/). Quite a bit of manual work to be done here.
+bitcoin testnet 3, litecoin testnet 4, ethereum ropsten. Faucets: [t-BTC](https://coinfaucet.eu/en/btc-testnet/), [t-LTC](https://faucet.xblau.com/), [t-ETH 1](https://faucet.ropsten.be/) & [2](https://faucet.metamask.io/).https://startpage.com/do/metasearch.pl Quite a bit of manual work to be done here.
 
 Status: `live` | Setup time: `~5-10h` | Recommended available disk space: `120 GB`
 
@@ -61,9 +61,9 @@ This guides you through a setup on first run, pulls all containers, starts synci
                 \/          \/         \/           
 --------------------------------------------------------------
 ```
-`xud ctl` takes [`xucli` commands](https://api.exchangeunion.com), like `getinfo` or `orderbook`.
+`xud ctl` takes [`xucli` commands](https://api.exchangeunion.com), like `getinfo` or `orderbook`. Issue an order with e.g. `sell 0.1 btc/dai 9998`. You can see your `channelbalance` changing after a successful swap.
 
-The `status` command shows status of underlying clients, which is useful to track the sync status for testnet/mainnet:
+The `status` command shows status of underlying clients, which is mainly useful to track the sync status on testnet/mainnet:
 ```bash
 btc	Ready
 lndbtc	Ready
@@ -120,7 +120,6 @@ docker-compose down
 rm -rf ~/.xud-docker/
 rm -rf ~/xud.sh
 ```
-* [Known issues](https://github.com/ExchangeUnion/xud-docker/issues) (especially [this](https://github.com/ExchangeUnion/xud-docker/issues/82))
 
 ### References
 * [bitcoind config options](https://github.com/bitcoin/bitcoin/blob/master/share/examples/bitcoin.conf)
