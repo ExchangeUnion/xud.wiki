@@ -2,7 +2,10 @@ This page contains instructions for installing `xud` natively, without treating 
 
 ## Requirements
 
-Make sure to have [Node.js](https://nodejs.org/en/download/) installed, v10.15.3 or higher.
+Make sure to have 
+- [Node.js](https://nodejs.org/en/download/), v10.15.3 or higher
+- [Python](https://www.python.org/), v2.7.16
+- [Go](https://golang.org/), v1.12 or higher
 
 ## Cloning from GitHub
 
