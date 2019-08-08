@@ -188,13 +188,13 @@ xucli listpeers
 The output of connected peers should contain
 
 ```
-"address": "xud1.test.exchangeunion.com:8885",
+"address": "xud1.simnet.exchangeunion.com:8885",
 "nodePubKey": "02b66438730d1fcdf4a4ae5d3d73e847a272f160fee2938e132b52cab0a0d9cfc6",
 
-"address": "xud2.test.exchangeunion.com:8885",
+"address": "xud2.simnet.exchangeunion.com:8885",
 "nodePubKey": "028599d05b18c0c3f8028915a17d603416f7276c822b6b2d20e71a3502bd0f9e0a"
 
-"address": "xud3.test.exchangeunion.com:8885",
+"address": "xud3.simnet.exchangeunion.com:8885",
 "nodePubKey": "03fd337659e99e628d0487e4f87acf93e353db06f754dccc402f2de1b857a319d0"
 ```
 
