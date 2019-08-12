@@ -24,7 +24,7 @@ Status: `not available`| Setup time: `fast` | Recommended available disk space: 
 
 1. Linux, macOS or [Windows with WSL 2](https://docs.microsoft.com/en-us/windows/wsl/wsl2-install).
 
-2. 4GB RAM (we saw some weird container states with less)
+2. 8GB RAM (we saw some weird container states with less on testnet and mainnet)
 
 3. docker >= 18.09
 ```
