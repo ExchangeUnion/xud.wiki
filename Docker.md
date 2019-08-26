@@ -79,7 +79,7 @@ Raiden currently requires direct channels with trading partners to swap reliably
 
 ### Other useful things
 
-* We recommend to open ports 8885 (`xud`), 9735 (`lndbtc`) & 10735 (`lndltc`) to enable other peers to open channels to you. Simnet does not necessarily need this.
+* We placed `xud` & `lnd` behind TOR on default, which does away with the need to open ports
 * `xud ctl` allows to use an underlying client's cli:
 ```bash
 #Simnet
