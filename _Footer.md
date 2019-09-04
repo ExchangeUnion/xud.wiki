@@ -1,3 +1,3 @@
-### Want to contribute to this Wiki?
+### WE MOVED
 
-[Fork it and send a pull request.](https://github.com/ExchangeUnion/xud-wiki)
+Find all up-to-date documentation and guides at [docs.exchangeunion.com](https://docs.exchangeunion.com/).
