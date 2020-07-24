@@ -7,3 +7,6 @@
 - [ ] Update slate repository: Copy `xudrpc.md` to the `source` folder in the `ExchangeUnion/slate` repository and rename it to index.html.md, replacing the existing file. Commit the changes to master then run `./deploy.sh`.
 - [ ] update dockerhub images
 - [ ] Blog Post (optional), BF Signal, Telegram, Tweet, Discord
+
+To simply add a new tag from master:
+`git pull origin master -> git tag v1.0.0-beta.6 -> git push --tags`
